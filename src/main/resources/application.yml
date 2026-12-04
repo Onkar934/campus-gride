@@ -1,0 +1,42 @@
+spring:
+  application.name: campusgrid
+  # Your own settings (such as DB_PASSWORD) can go in src/main/resources/local.yml, which is never committed.
+  config.import: optional:classpath:local.yml
+  profiles:
+    default: mysql
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  mvc:
+    view:
+      prefix: /WEB-INF/jsp/
+      suffix: .jsp
+server:
+  port: ${PORT:8080}
+  servlet:
+    session:
+      timeout: 60m
+      cookie:
+        http-only: true
+        same-site: lax
+
+app:
+  # Loads the sample university and demo accounts into an EMPTY database.
+  # Set DEMO_DATA=false for a real deployment.
+  demo-data: ${DEMO_DATA:true}
+---
+spring:
+  config.activate.on-profile: mysql
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/campusgrid_v2?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+---
+# Offline fallback: no database server needed, data is kept in ./data
+spring:
+  config.activate.on-profile: demo
+  datasource:
+    url: jdbc:h2:file:./data/campusgrid_v2;MODE=MySQL
+    username: sa
+    password: ""

@@ -1,0 +1,13 @@
+target/
+data/
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.env
+*.log
+.claude/
+.smarttomcat/
+src/main/resources/local.yml
