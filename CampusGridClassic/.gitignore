@@ -1,0 +1,5 @@
+target/
+.idea/
+*.iml
+.smarttomcat/
+src/main/resources/db.properties
